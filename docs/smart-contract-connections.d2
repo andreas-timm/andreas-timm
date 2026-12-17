@@ -1,0 +1,13 @@
+direction: down
+
+wiring: Contract connections {
+  direction: right
+  style: {fill: "#F5F8FC"; stroke: "#CBD9E8"; font-color: "#243952"; border-radius: 18}
+  connect: Connect {
+    style: {fill: "#DCEAFE"; stroke: "#5B83B2"; font-color: "#18304A"; border-radius: 10}
+  }
+  lock: ConnectLock {
+    style: {fill: "#DCEAFE"; stroke: "#5B83B2"; font-color: "#18304A"; border-radius: 10}
+  }
+  connect -> lock: adds a per-connection lock
+}

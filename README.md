@@ -59,5 +59,30 @@ Designing, developing, and optimizing complex applications and scalable systems.
 [![](https://img.shields.io/badge/-%23e0e0e0.svg?style=flat&logo=data:image/svg%2bxml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTU5LjEyIDE0OS42MDAwMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNIDgyLjI4LDE0OS42IDEzNC42NCwyNi4xOCBDIDE0MS43OCw4LjgzOTk5OTkgMTQ0LjUsNy4xMzk5OTk5IDE1OS4xMiw3LjEzOTk5OTkgViAwIGggLTUzLjA0IHYgNy4xMzk5OTk5IGMgMTMuNiwwIDIwLjA2LDAuNjgwMDAwMSAyMC4wNiw3LjgyMDAwMDEgMCwyLjcyIC0wLjY4LDYuMTIgLTIuNzIsMTEuMjIgTCA5My4xNiwxMDEuNjYgNjAuNTIsMjUuMTYgQyA1OC44MiwyMC40IDU3LjgsMTcgNTcuOCwxNC42MiA1Ny44LDcuODIgNjQuMjYsNy4xNCA3NS44Miw3LjE0IFYgMCBIIDAgdiA3LjEzOTk5OTkgYyAxMy45NCwwIDE1Ljk4LDIuNzIwMDAwMiAyMi43OCwxNy42ODAwMDAxIEwgODAuMjQsMTQ5LjYgWiIgZmlsbD0iIzFlMWUyMCIvPjwvc3ZnPg==&logoColor=white)](https://viem.sh/)
 <sup>Viem</sup>
 
+## Smart Contract Engineering
+
+A collection of Solidity modules and TypeScript tooling for developing, deploying, and testing Ethereum smart contracts.
+
+### [Contract Template](https://github.com/andreas-timm/chains-legacy-contract-template)
+
+A TypeScript workspace for developing and testing Ethereum smart contracts. Hardhat and Viem handle deployments and transactions, while named wallets and shared scenario state let Cucumber/Gherkin steps describe contract behavior using readable actor names. Typed configuration keeps networks, accounts, ABIs, and deployment metadata in the same workspace. Preserved as a historical snapshot, not an actively maintained starter kit.
+
+- [History](https://github.com/andreas-timm/chains-legacy-contract-history) and [Whitelist](https://github.com/andreas-timm/chains-legacy-contract-whitelist): indexed on-chain events and reusable eligibility checks.
+- [AccessControlExt](https://github.com/andreas-timm/chains-legacy-contract-access-control-ext), [Namespaces](https://github.com/andreas-timm/chains-legacy-contract-namespaces), [Tail](https://github.com/andreas-timm/chains-legacy-contract-tail), and [Connect](https://github.com/andreas-timm/chains-legacy-contract-connect): reusable Solidity components.
+- [Rate](https://github.com/andreas-timm/chains-legacy-contract-rate), [Operate](https://github.com/andreas-timm/chains-legacy-contract-operate), and [Test](https://github.com/andreas-timm/chains-legacy-contract-test): rate calculations, deployment helpers, and scenario tests.
+
+### Contract design
+
+<p><img src="docs/smart-contract-design.svg" alt="Composable contracts: inheritance and library reuse in History and Whitelist variants." width="440"></p>
+
+<p><img src="docs/smart-contract-connections.svg" alt="Contract connections: ConnectLock extends Connect with a per-connection lock." width="275"></p>
+
+- **[AccessControlExt](https://github.com/andreas-timm/chains-legacy-contract-access-control-ext)** adds named scopes to role-based access: the same role can have different members in different namespaces. It also exposes member lists; variants add batch updates. **[History](https://github.com/andreas-timm/chains-legacy-contract-history)** inherits it to control who can append events in each namespace, while keeping an indexed log for readers.
+- **[Namespaces](https://github.com/andreas-timm/chains-legacy-contract-namespaces)** gives each owner a named layer inside a contract, with its own metadata. The abstract **[Whitelist](https://github.com/andreas-timm/chains-legacy-contract-whitelist)** base inherits that named layer. Concrete variants answer a yes/no question using address membership, token ownership, or a call to another whitelist.
+- **[Tail](https://github.com/andreas-timm/chains-legacy-contract-tail)** is a family of typed libraries for reading from the end of a list with an offset and limit. History and some whitelist variants use it for pagination.
+- **[Connect](https://github.com/andreas-timm/chains-legacy-contract-connect)** lets a host contract register another contract’s address by namespace and ID. **[ConnectLock](https://github.com/andreas-timm/chains-legacy-contract-connect)** extends it to freeze a selected connection against changes.
+
+Solid lines mean inheritance, including through the Whitelist base; dashed lines mean library reuse. D2 sources: [contract composition](docs/smart-contract-design.d2) and [contract connections](docs/smart-contract-connections.d2).
+
 ## Currently
 🔭 I’m currently working on [github.com/andreas-timm](https://github.com/andreas-timm)

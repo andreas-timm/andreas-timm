@@ -1,0 +1,27 @@
+direction: down
+
+composition: Composable contracts {
+  direction: right
+  style: {fill: "#F5F8FC"; stroke: "#CBD9E8"; font-color: "#243952"; border-radius: 18}
+
+  roles: AccessControlExt {
+    style: {fill: "#DCEAFE"; stroke: "#5B83B2"; font-color: "#18304A"; border-radius: 10}
+  }
+  tail: Tail {
+    style: {fill: "#F1E8FA"; stroke: "#9175AC"; font-color: "#432C5E"; border-radius: 10}
+  }
+  names: Namespaces {
+    style: {fill: "#DCEAFE"; stroke: "#5B83B2"; font-color: "#18304A"; border-radius: 10}
+  }
+  history: History {
+    style: {fill: "#164A40"; stroke: "#3A8C7A"; font-color: "#FFFFFF"; border-radius: 10}
+  }
+  whitelist: Whitelist variants {
+    style: {fill: "#164A40"; stroke: "#3A8C7A"; font-color: "#FFFFFF"; border-radius: 10}
+  }
+
+  roles -> history
+  names -> whitelist
+  tail -> history {style: {stroke-dash: 4; stroke: "#80639C"}}
+  tail -> whitelist {style: {stroke-dash: 4; stroke: "#80639C"}}
+}
